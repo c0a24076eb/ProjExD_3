@@ -167,6 +167,9 @@ def main():
                 if beam.rct.colliderect(bomb.rct):
                     beam = None
                     bomb = None
+                    bird.change_img(6, screen)
+                    pg.display.update()
+                    time.sleep(1)
 
         # こうかとんと爆弾の衝突判定
         if bomb is not None:
