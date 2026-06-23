@@ -155,7 +155,13 @@ class Bomb:
 
 
 class Score:
+    """
+    スコア表示用の文字列Surfaceを生成する
+    """
     def __init__(self):
+        """
+        スコア表示用の文字列Surfaceを生成する
+        """
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         self.color = (0, 0, 255)
         self.score = 0
@@ -164,6 +170,10 @@ class Score:
         self.rct.center = (100, HEIGHT - 50)
 
     def update(self, screen: pg.Surface):
+        """
+        現在のスコアを画面に描画する
+        引数 screen：画面Surface
+        """
         self.img = self.fonto.render(f"Score: {self.score}", True, self.color)
         screen.blit(self.img, self.rct)
 
@@ -173,6 +183,10 @@ class Explosion:
     """
 
     def __init__(self, bomb: "Bomb"):
+        """
+        爆発画像を生成する
+        引数 bomb：爆発した爆弾インスタンス
+        """
         img = pg.image.load("fig/explosion.gif")
         img_flip = pg.transform.flip(img, True, True)
 
